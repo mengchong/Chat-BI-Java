@@ -1,0 +1,32 @@
+chatbi:
+  database:
+    url: jdbc:mysql://localhost:3306/chatbi
+    username: root
+    password: 123456
+    driverClassName: com.mysql.cj.jdbc.Driver
+  llm:
+    apiKey: your_openai_api_key
+    model: gpt-3.5-turbo
+    temperature: 0
+    maxTokens: 1000
+  vectorDb:
+    host: localhost
+    port: 19530
+    collectionName: chatbi_knowledge
+  security:
+    queryTimeout: 30
+    maxScanRows: 1000000
+
+spring:
+  datasource:
+    url: ${chatbi.database.url}
+    username: ${chatbi.database.username}
+    password: ${chatbi.database.password}
+    driver-class-name: ${chatbi.database.driverClassName}
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+
+server:
+  port: 8080
